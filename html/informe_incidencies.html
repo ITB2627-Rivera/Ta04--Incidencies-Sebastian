@@ -1,0 +1,3464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Banner · Boletín de Incidencias (10 Campos)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --olive-bg: #a3aa7e;
+            --olive-dark: #5c633b;
+            --mahogany: #5e3626;
+            --ochre: #c59b43;
+            --ochre-light: #d6ae56;
+            --parchment: #c5b393;
+            --parchment-light: #dfd2ba;
+            --cream: #efe6d5;
+            --ink-dark: #2c1e16;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at center, #b7be94 0%, #8e9668 100%);
+            color: var(--ink-dark);
+            font-family: "Courier Prime", "Courier New", monospace;
+            padding: 2rem 1.2rem;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        /* BANNERS ESTILO SUNBURST + ARABESCOS */
+        .vintage-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 2.1rem 2rem;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 12px 24px rgba(35, 26, 16, 0.35);
+            border: 1px solid rgba(44, 30, 22, 0.25);
+            text-align: center;
+        }
+        .banner-mahogany {
+            background: repeating-conic-gradient(from 0deg at 45% 50%, #6b3f2d 0deg 6deg, #542f20 6deg 12deg);
+            color: var(--ochre-light);
+        }
+        .banner-mahogany .swirl-left, .banner-mahogany .swirl-right { color: var(--ochre); opacity: 0.78; }
+        .banner-parchment {
+            background: repeating-conic-gradient(from 0deg at 50% 60%, #cbb99b 0deg 6deg, #b8a586 6deg 12deg);
+            color: var(--mahogany);
+        }
+        .banner-parchment .swirl-left, .banner-parchment .swirl-right { color: var(--olive-dark); opacity: 0.75; }
+        .banner-ochre {
+            background: repeating-conic-gradient(from 0deg at 35% 50%, #cfa44a 0deg 6deg, #ba9038 6deg 12deg);
+            color: var(--mahogany);
+        }
+        .banner-ochre .swirl-left, .banner-ochre .swirl-right { color: var(--olive-dark); opacity: 0.78; }
+        .swirl-left {
+            position: absolute; left: 0; top: 0; height: 100%; width: 240px; pointer-events: none;
+        }
+        .swirl-right {
+            position: absolute; right: 0; bottom: 0; height: 100%; width: 240px; pointer-events: none;
+        }
+        .banner-content { position: relative; z-index: 2; }
+        .banner-title {
+            font-family: "Bebas Neue", Impact, sans-serif;
+            font-size: 3.2rem;
+            letter-spacing: 0.12em;
+            line-height: 1;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.22);
+        }
+        .banner-sub {
+            font-family: "Oswald", sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            margin-top: 0.35rem;
+            opacity: 0.9;
+        }
+
+        /* BARRA DE NAVEGACIÓN VINTAGE */
+        .nav-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 1.6rem;
+        }
+        .btn-banner {
+            background: var(--mahogany);
+            color: var(--cream);
+            border: 2px solid var(--ochre);
+            font-family: "Oswald", sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 0.55rem 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-banner:hover, .btn-banner.active {
+            background: var(--ochre);
+            color: var(--mahogany);
+            border-color: var(--mahogany);
+            font-weight: 600;
+        }
+
+        /* TARJETAS KPI */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.6rem;
+        }
+        .kpi-banner {
+            padding: 1.3rem 1rem;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(35, 26, 16, 0.28);
+            border: 1px solid rgba(44, 30, 22, 0.3);
+        }
+        .kpi-banner span {
+            font-family: "Oswald", sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            display: block;
+        }
+        .kpi-banner h2 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2.8rem;
+            letter-spacing: 0.06em;
+            margin-top: 0.2rem;
+            line-height: 1;
+        }
+
+        /* DESPLEGABLES TIPO BANNER */
+        details.banner-accordion {
+            margin-bottom: 1.6rem;
+            box-shadow: 0 10px 20px rgba(35, 26, 16, 0.3);
+            background: var(--cream);
+            border: 1px solid var(--mahogany);
+        }
+        details.banner-accordion summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1rem 1.5rem;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.55rem;
+            letter-spacing: 0.12em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        details.banner-accordion summary::-webkit-details-marker { display: none; }
+        .accordion-inner {
+            padding: 1.5rem;
+            background: var(--parchment-light);
+        }
+
+        /* LOS 10 CAMPOS DEL JSON */
+        .schema-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
+        }
+        .schema-card {
+            background: var(--cream);
+            border-left: 5px solid var(--mahogany);
+            border-top: 1px solid var(--parchment);
+            border-right: 1px solid var(--parchment);
+            border-bottom: 1px solid var(--parchment);
+            padding: 0.75rem 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        .schema-badge {
+            background: var(--olive-dark);
+            color: var(--cream);
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.1rem;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .schema-card strong {
+            display: block;
+            font-family: "Oswald", sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: 0.88rem;
+            color: var(--mahogany);
+        }
+        .schema-card small {
+            font-size: 0.76rem;
+            color: var(--olive-dark);
+        }
+
+        /* PANELES DE GRÁFICOS (6 CLAVE) */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 1.2rem;
+        }
+        .chart-box {
+            background: var(--mahogany);
+            color: var(--cream);
+            padding: 1.3rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        .chart-box h4 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.32rem;
+            letter-spacing: 0.1em;
+            color: var(--ochre-light);
+            border-bottom: 1px solid rgba(214, 174, 86, 0.35);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.9rem;
+        }
+        .bar-row { margin-bottom: 0.75rem; }
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+            gap: 0.5rem;
+        }
+        .bar-track {
+            background: #3d2116;
+            height: 11px;
+            padding: 1px;
+        }
+        .bar-fill { height: 100%; }
+
+        /* FILTROS Y TABLA DE 10 CAMPOS */
+        .filters-strip {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+            gap: 0.65rem;
+            background: var(--parchment);
+            padding: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--olive-dark);
+        }
+        @media (max-width: 1024px) {
+            .filters-strip { grid-template-columns: 1fr; }
+        }
+        .v-input, .v-select {
+            background: var(--cream);
+            border: 1px solid var(--mahogany);
+            color: var(--ink-dark);
+            font-family: "Courier Prime", monospace;
+            font-size: 0.84rem;
+            padding: 0.55rem 0.7rem;
+            width: 100%;
+        }
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--cream);
+            font-size: 0.8rem;
+            border: 1px solid var(--mahogany);
+        }
+        th {
+            background: var(--olive-dark);
+            color: var(--cream);
+            font-family: "Oswald", sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.75rem 0.55rem;
+            text-align: left;
+            white-space: nowrap;
+        }
+        td {
+            padding: 0.62rem 0.55rem;
+            border-bottom: 1px solid var(--parchment);
+            vertical-align: top;
+        }
+        tr:hover { background: rgba(197, 155, 67, 0.22); }
+        .id-col {
+            font-size: 0.74rem;
+            color: var(--olive-dark);
+            white-space: nowrap;
+        }
+        .badge {
+            font-family: "Oswald", sans-serif;
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.15rem 0.55rem;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .crit { background: var(--mahogany); color: var(--ochre-light); }
+        .alt { background: var(--ochre); color: var(--mahogany); font-weight: 600; }
+        .mig { background: var(--parchment); color: var(--ink-dark); }
+        .baix { background: var(--olive-dark); color: var(--cream); }
+        .tag {
+            background: var(--parchment-light);
+            border: 1px solid var(--olive-dark);
+            padding: 0.1rem 0.4rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+        .status-line {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--mahogany);
+            margin-bottom: 0.7rem;
+        }
+        .hidden-view { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="vintage-banner banner-mahogany">
+            
+    <svg class="swirl-left" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-10 20 C 40 10, 75 65, 45 85 C 20 100, 5 65, 30 50 C 65 30, 110 85, 85 110 C 60 130, 35 95, 65 80 C 115 55, 165 95, 210 75" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M25 10 C 85 0, 125 45, 155 30 C 175 20, 165 5, 148 15 C 132 25, 150 55, 195 45" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    
+            
+    <svg class="swirl-right" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M230 100 C 180 110, 145 55, 175 35 C 200 20, 215 55, 190 70 C 155 90, 110 35, 135 10 C 160 -10, 185 25, 155 40 C 105 65, 55 25, 10 45" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M195 110 C 135 120, 95 75, 65 90 C 45 100, 55 115, 72 105 C 88 95, 70 65, 25 75" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    
+            <div class="banner-content">
+                <h1 class="banner-title">BOLETÍN DE INCIDENCIAS TÉCNICAS</h1>
+                <div class="banner-sub">ARCHIVO GENERAL · LOS 10 CAMPOS DEL DATASET · 24/11/2026 · 12:12</div>
+            </div>
+        </header>
+
+        <nav class="nav-strip">
+            <button class="btn-banner active" onclick="cambiarVista('todo', this)">Vista Completa</button>
+            <button class="btn-banner" onclick="cambiarVista('campos', this)">Los 10 Campos</button>
+            <button class="btn-banner" onclick="cambiarVista('estadisticas', this)">Estadísticas</button>
+            <button class="btn-banner" onclick="cambiarVista('registro', this)">Tabla 10 Campos</button>
+            <button class="btn-banner" onclick="toggleDesplegables()">Plegar / Desplegar</button>
+        </nav>
+
+        <section class="kpi-grid">
+            <div class="kpi-banner banner-parchment">
+                <span>Total Expedientes</span>
+                <h2>4105</h2>
+            </div>
+            <div class="kpi-banner banner-mahogany">
+                <span>Prioridad Crítica</span>
+                <h2>1063</h2>
+            </div>
+            <div class="kpi-banner banner-ochre">
+                <span>Primera Vegada (Sí)</span>
+                <h2>999</h2>
+            </div>
+            <div class="kpi-banner banner-parchment">
+                <span>Grupos Activos</span>
+                <h2>4</h2>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: LOS 10 CAMPOS EXACTOS DEL JSON -->
+        <div id="seccion-campos">
+            <details class="banner-accordion" open>
+                <summary class="banner-parchment">
+                    <span>I. ESQUEMA DE DATOS DEL JSON (10 CAMPOS EXACTOS)</span>
+                    <span>▼</span>
+                </summary>
+                <div class="accordion-inner">
+                    <div class="schema-grid">
+                        <div class="schema-card"><span class="schema-badge">1</span><div><strong>id</strong><small>Clave única compuesta</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">2</span><div><strong>registre</strong><small>Número secuencial</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">3</span><div><strong>marca_de_temps</strong><small>Fecha y hora de registro</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">4</span><div><strong>data_incidencia</strong><small>Fecha de la incidencia</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">5</span><div><strong>grup</strong><small>Grupo (A, B, C, D)</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">6</span><div><strong>tipus_equip</strong><small>PC, Switch, Projector...</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">7</span><div><strong>etiqueta_equip</strong><small>Código WLD / inventario</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">8</span><div><strong>descripcio_incidencia</strong><small>Detalle de la avería</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">9</span><div><strong>primera_vegada</strong><small>Sí, No, Recurrente...</small></div></div>
+                        <div class="schema-card"><span class="schema-badge">10</span><div><strong>prioritat</strong><small>Crítica, Alta, Mig, Baixa</small></div></div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- SECCIÓN 2: ANÁLISIS ESTADÍSTICO (LOS 6 INDICADORES CLAVE) -->
+        <div id="seccion-estadisticas">
+            <details class="banner-accordion" open>
+                <summary class="banner-ochre">
+                    <span>II. ANÁLISIS ESTADÍSTICO PRINCIPAL</span>
+                    <span>▼</span>
+                </summary>
+                <div class="accordion-inner">
+                    <div class="charts-grid">
+                        <div class="chart-box">
+                            <h4>Prioritat · Nivel de Urgencia</h4>
+                            
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Crítica</span>
+                <span><strong>1063</strong> (25.9%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 25.9%; background: var(--ochre);"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Mig</span>
+                <span><strong>1051</strong> (25.6%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 25.6%; background: var(--ochre);"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Baixa</span>
+                <span><strong>997</strong> (24.3%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 24.3%; background: var(--ochre);"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Alta</span>
+                <span><strong>994</strong> (24.2%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 24.2%; background: var(--ochre);"></div>
+            </div>
+        </div>
+        
+                        </div>
+                        <div class="chart-box">
+                            <h4>Grup · Distribución por Grupo</h4>
+                            
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>A</span>
+                <span><strong>1066</strong> (26.0%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 26.0%; background: var(--parchment);"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>C</span>
+                <span><strong>1043</strong> (25.4%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 25.4%; background: var(--parchment);"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>D</span>
+                <span><strong>1001</strong> (24.4%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 24.4%; background: var(--parchment);"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>B</span>
+                <span><strong>995</strong> (24.2%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 24.2%; background: var(--parchment);"></div>
+            </div>
+        </div>
+        
+                        </div>
+                        <div class="chart-box">
+                            <h4>Tipus Equip · Equipos Afectados</h4>
+                            
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>PC</span>
+                <span><strong>850</strong> (20.7%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 20.7%; background: #a3aa7e;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Switch</span>
+                <span><strong>837</strong> (20.4%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 20.4%; background: #a3aa7e;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Projector</span>
+                <span><strong>814</strong> (19.8%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 19.8%; background: #a3aa7e;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Impressora</span>
+                <span><strong>813</strong> (19.8%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 19.8%; background: #a3aa7e;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Router</span>
+                <span><strong>791</strong> (19.3%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 19.3%; background: #a3aa7e;"></div>
+            </div>
+        </div>
+        
+                        </div>
+                        <div class="chart-box">
+                            <h4>Data Incidència · Evolución Mensual</h4>
+                            
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>2026-10</span>
+                <span><strong>1690</strong> (41.2%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 41.2%; background: #9db37e;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>2026-09</span>
+                <span><strong>1620</strong> (39.5%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 39.5%; background: #9db37e;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>2026-11</span>
+                <span><strong>795</strong> (19.4%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 19.4%; background: #9db37e;"></div>
+            </div>
+        </div>
+        
+                        </div>
+                        <div class="chart-box">
+                            <h4>Primera Vegada · Recurrencia</h4>
+                            
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>No</span>
+                <span><strong>1052</strong> (25.6%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 25.6%; background: #d9b36c;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Es recurrent</span>
+                <span><strong>1039</strong> (25.3%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 25.3%; background: #d9b36c;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>No ho se</span>
+                <span><strong>1015</strong> (24.7%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 24.7%; background: #d9b36c;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Si</span>
+                <span><strong>999</strong> (24.3%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 24.3%; background: #d9b36c;"></div>
+            </div>
+        </div>
+        
+                        </div>
+                        <div class="chart-box">
+                            <h4>Descripció · Averías Más Frecuentes</h4>
+                            
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Switch: puerto sin enlace.</span>
+                <span><strong>296</strong> (7.2%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 7.2%; background: #e0c999;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Switch: pierde conectividad.</span>
+                <span><strong>285</strong> (6.9%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 6.9%; background: #e0c999;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Switch: no detecta un dispositivo.</span>
+                <span><strong>256</strong> (6.2%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 6.2%; background: #e0c999;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Projector: se apaga inesperadamente.</span>
+                <span><strong>221</strong> (5.4%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 5.4%; background: #e0c999;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Impressora: imprime con líneas.</span>
+                <span><strong>214</strong> (5.2%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 5.2%; background: #e0c999;"></div>
+            </div>
+        </div>
+        
+
+        <div class="bar-row">
+            <div class="bar-label">
+                <span>Impressora: no imprime.</span>
+                <span><strong>211</strong> (5.1%)</span>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: 5.1%; background: #e0c999;"></div>
+            </div>
+        </div>
+        
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- SECCIÓN 3: LIBRO DE REGISTRO CON LOS 10 CAMPOS -->
+        <div id="seccion-registro">
+            <details class="banner-accordion" open>
+                <summary class="banner-mahogany">
+                    <span>III. LIBRO DE REGISTRO (LOS 10 CAMPOS · ÚLTIMAS 200)</span>
+                    <span>▼</span>
+                </summary>
+                <div class="accordion-inner">
+                    <div class="filters-strip">
+                        <input type="search" class="v-input" id="buscadorTexto" placeholder="Buscar por ID, etiqueta, descripción, fecha..." onkeyup="aplicarFiltros()">
+                        <select class="v-select" id="filtroPrioridad" onchange="aplicarFiltros()">
+                            <option value="">Prioritat: Todas</option>
+                            <option value="alta">Alta</option>
+<option value="baixa">Baixa</option>
+<option value="crítica">Crítica</option>
+<option value="mig">Mig</option>
+                        </select>
+                        <select class="v-select" id="filtroGrupo" onchange="aplicarFiltros()">
+                            <option value="">Grup: Todos</option>
+                            <option value="a">Grupo A</option>
+<option value="b">Grupo B</option>
+<option value="c">Grupo C</option>
+<option value="d">Grupo D</option>
+                        </select>
+                        <select class="v-select" id="filtroEquipo" onchange="aplicarFiltros()">
+                            <option value="">Equip: Todos</option>
+                            <option value="impressora">Impressora</option>
+<option value="pc">PC</option>
+<option value="projector">Projector</option>
+<option value="router">Router</option>
+<option value="switch">Switch</option>
+                        </select>
+                        <select class="v-select" id="filtroPrimera" onchange="aplicarFiltros()">
+                            <option value="">1ª Vegada: Todas</option>
+                            <option value="es recurrent">Es recurrent</option>
+<option value="no">No</option>
+<option value="no ho se">No ho se</option>
+<option value="si">Si</option>
+                        </select>
+                        <button class="btn-banner" onclick="limpiarFiltros()">Reset</button>
+                    </div>
+
+                    <div class="status-line" id="contadorResultados">
+                        Mostrando 200 de 200 registros archivados
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="tablaIncidencias">
+                            <thead>
+                                <tr>
+                                    <th>1. ID</th>
+                                    <th>2. Registre</th>
+                                    <th>3. Marca Temps</th>
+                                    <th>4. Data Incidència</th>
+                                    <th>5. Grup</th>
+                                    <th>6. Tipus Equip</th>
+                                    <th>7. Etiqueta</th>
+                                    <th>8. Descripció</th>
+                                    <th>9. 1ª Vegada</th>
+                                    <th>10. Prioritat</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:08:11_Tue Oct 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 103_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:08:11_Tu…</td>
+            <td class="mono"><strong>#4105</strong></td>
+            <td class="mono">17/11/2026 12:08:11</td>
+            <td class="mono">Tue Oct 20 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 103</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="pc" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:08:09_Sun Nov 15 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 794_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:08:09_Su…</td>
+            <td class="mono"><strong>#4104</strong></td>
+            <td class="mono">17/11/2026 12:08:09</td>
+            <td class="mono">Sun Nov 15 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 794</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no detecta el teclado.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="b" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:08:07_Sat Sep 26 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 550_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:08:07_Sa…</td>
+            <td class="mono"><strong>#4103</strong></td>
+            <td class="mono">17/11/2026 12:08:07</td>
+            <td class="mono">Sat Sep 26 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 550</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">No</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:08:06_Mon Oct 19 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 169_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:08:06_Mo…</td>
+            <td class="mono"><strong>#4102</strong></td>
+            <td class="mono">17/11/2026 12:08:06</td>
+            <td class="mono">Mon Oct 19 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 169</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="pc" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:08:04_Wed Oct 07 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 913_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:08:04_We…</td>
+            <td class="mono"><strong>#4101</strong></td>
+            <td class="mono">17/11/2026 12:08:04</td>
+            <td class="mono">Wed Oct 07 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 913</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:08:02_Thu Nov 12 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 007_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:08:02_Th…</td>
+            <td class="mono"><strong>#4100</strong></td>
+            <td class="mono">17/11/2026 12:08:02</td>
+            <td class="mono">Thu Nov 12 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 007</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: atasca el papel.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:08:00_Sat Sep 12 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 073_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:08:00_Sa…</td>
+            <td class="mono"><strong>#4099</strong></td>
+            <td class="mono">17/11/2026 12:08:00</td>
+            <td class="mono">Sat Sep 12 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 073</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:07:58_Fri Oct 30 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 295_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:58_Fr…</td>
+            <td class="mono"><strong>#4098</strong></td>
+            <td class="mono">17/11/2026 12:07:58</td>
+            <td class="mono">Fri Oct 30 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 295</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no arranca.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:56_Thu Oct 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 652_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:56_Th…</td>
+            <td class="mono"><strong>#4097</strong></td>
+            <td class="mono">17/11/2026 12:07:56</td>
+            <td class="mono">Thu Oct 15 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 652</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="projector" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:54_Mon Sep 28 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 998_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:54_Mo…</td>
+            <td class="mono"><strong>#4096</strong></td>
+            <td class="mono">17/11/2026 12:07:54</td>
+            <td class="mono">Mon Sep 28 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 998</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:52_Sun Sep 13 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 782_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:52_Su…</td>
+            <td class="mono"><strong>#4095</strong></td>
+            <td class="mono">17/11/2026 12:07:52</td>
+            <td class="mono">Sun Sep 13 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 782</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no arranca.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:51_Fri Oct 16 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 994_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:51_Fr…</td>
+            <td class="mono"><strong>#4094</strong></td>
+            <td class="mono">17/11/2026 12:07:51</td>
+            <td class="mono">Fri Oct 16 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 994</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="projector" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:49_Fri Nov 13 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 829_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:49_Fr…</td>
+            <td class="mono"><strong>#4093</strong></td>
+            <td class="mono">17/11/2026 12:07:49</td>
+            <td class="mono">Fri Nov 13 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 829</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:47_Sat Oct 24 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 417_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:47_Sa…</td>
+            <td class="mono"><strong>#4092</strong></td>
+            <td class="mono">17/11/2026 12:07:47</td>
+            <td class="mono">Sat Oct 24 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 417</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: presenta cortes de conexión.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:45_Tue Sep 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 931_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:45_Tu…</td>
+            <td class="mono"><strong>#4091</strong></td>
+            <td class="mono">17/11/2026 12:07:45</td>
+            <td class="mono">Tue Sep 15 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 931</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:07:43_Sat Oct 24 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 293_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:43_Sa…</td>
+            <td class="mono"><strong>#4090</strong></td>
+            <td class="mono">17/11/2026 12:07:43</td>
+            <td class="mono">Sat Oct 24 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 293</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:41_Thu Oct 08 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 594_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:41_Th…</td>
+            <td class="mono"><strong>#4089</strong></td>
+            <td class="mono">17/11/2026 12:07:41</td>
+            <td class="mono">Thu Oct 08 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 594</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="router" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:40_Tue Oct 13 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 810_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:40_Tu…</td>
+            <td class="mono"><strong>#4088</strong></td>
+            <td class="mono">17/11/2026 12:07:40</td>
+            <td class="mono">Tue Oct 13 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 810</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: pierde la conexión.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="impressora" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:07:38_Mon Sep 14 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 845_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:38_Mo…</td>
+            <td class="mono"><strong>#4087</strong></td>
+            <td class="mono">17/11/2026 12:07:38</td>
+            <td class="mono">Mon Sep 14 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 845</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:36_Fri Nov 13 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 734_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:36_Fr…</td>
+            <td class="mono"><strong>#4086</strong></td>
+            <td class="mono">17/11/2026 12:07:36</td>
+            <td class="mono">Fri Nov 13 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 734</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:07:34_Sat Sep 26 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 119_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:34_Sa…</td>
+            <td class="mono"><strong>#4085</strong></td>
+            <td class="mono">17/11/2026 12:07:34</td>
+            <td class="mono">Sat Sep 26 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 119</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no detecta el teclado.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="router" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:32_Fri Nov 06 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 296_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:32_Fr…</td>
+            <td class="mono"><strong>#4084</strong></td>
+            <td class="mono">17/11/2026 12:07:32</td>
+            <td class="mono">Fri Nov 06 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 296</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: presenta cortes de conexión.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:07:30_Wed Sep 23 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 007_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:30_We…</td>
+            <td class="mono"><strong>#4083</strong></td>
+            <td class="mono">17/11/2026 12:07:30</td>
+            <td class="mono">Wed Sep 23 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 007</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:28_Tue Oct 13 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 358_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:28_Tu…</td>
+            <td class="mono"><strong>#4082</strong></td>
+            <td class="mono">17/11/2026 12:07:28</td>
+            <td class="mono">Tue Oct 13 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 358</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:27_Tue Sep 01 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 859_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:27_Tu…</td>
+            <td class="mono"><strong>#4081</strong></td>
+            <td class="mono">17/11/2026 12:07:27</td>
+            <td class="mono">Tue Sep 01 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 859</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:25_Tue Oct 13 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 919_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:25_Tu…</td>
+            <td class="mono"><strong>#4080</strong></td>
+            <td class="mono">17/11/2026 12:07:25</td>
+            <td class="mono">Tue Oct 13 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 919</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no detecta el teclado.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:23_Fri Nov 13 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 007_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:23_Fr…</td>
+            <td class="mono"><strong>#4079</strong></td>
+            <td class="mono">17/11/2026 12:07:23</td>
+            <td class="mono">Fri Nov 13 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 007</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:21_Fri Nov 06 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 464_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:21_Fr…</td>
+            <td class="mono"><strong>#4078</strong></td>
+            <td class="mono">17/11/2026 12:07:21</td>
+            <td class="mono">Fri Nov 06 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 464</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:07:19_Fri Oct 16 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 092_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:19_Fr…</td>
+            <td class="mono"><strong>#4077</strong></td>
+            <td class="mono">17/11/2026 12:07:19</td>
+            <td class="mono">Fri Oct 16 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 092</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:07:17_Thu Sep 24 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 413_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:17_Th…</td>
+            <td class="mono"><strong>#4076</strong></td>
+            <td class="mono">17/11/2026 12:07:17</td>
+            <td class="mono">Thu Sep 24 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 413</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="impressora" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:14_Fri Oct 02 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 078_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:14_Fr…</td>
+            <td class="mono"><strong>#4075</strong></td>
+            <td class="mono">17/11/2026 12:07:14</td>
+            <td class="mono">Fri Oct 02 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 078</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="impressora" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:07:12_Tue Oct 06 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 547_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:12_Tu…</td>
+            <td class="mono"><strong>#4074</strong></td>
+            <td class="mono">17/11/2026 12:07:12</td>
+            <td class="mono">Tue Oct 06 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 547</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:07:10_Thu Oct 29 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 820_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:10_Th…</td>
+            <td class="mono"><strong>#4073</strong></td>
+            <td class="mono">17/11/2026 12:07:10</td>
+            <td class="mono">Thu Oct 29 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 820</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="a" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:08_Sun Oct 04 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 625_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:08_Su…</td>
+            <td class="mono"><strong>#4072</strong></td>
+            <td class="mono">17/11/2026 12:07:08</td>
+            <td class="mono">Sun Oct 04 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 625</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: pierde la conexión.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:07:06_Thu Sep 10 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 055_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:06_Th…</td>
+            <td class="mono"><strong>#4071</strong></td>
+            <td class="mono">17/11/2026 12:07:06</td>
+            <td class="mono">Thu Sep 10 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 055</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:04_Sun Oct 25 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 758_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:04_Su…</td>
+            <td class="mono"><strong>#4070</strong></td>
+            <td class="mono">17/11/2026 12:07:04</td>
+            <td class="mono">Sun Oct 25 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 758</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="pc" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:07:02_Wed Oct 07 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 767_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:02_We…</td>
+            <td class="mono"><strong>#4069</strong></td>
+            <td class="mono">17/11/2026 12:07:02</td>
+            <td class="mono">Wed Oct 07 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 767</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: se queda bloqueado.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:07:00_Fri Sep 18 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 051_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:07:00_Fr…</td>
+            <td class="mono"><strong>#4068</strong></td>
+            <td class="mono">17/11/2026 12:07:00</td>
+            <td class="mono">Fri Sep 18 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 051</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:58_Fri Oct 23 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 553_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:58_Fr…</td>
+            <td class="mono"><strong>#4067</strong></td>
+            <td class="mono">17/11/2026 12:06:58</td>
+            <td class="mono">Fri Oct 23 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 553</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:57_Fri Sep 11 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 870_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:57_Fr…</td>
+            <td class="mono"><strong>#4066</strong></td>
+            <td class="mono">17/11/2026 12:06:57</td>
+            <td class="mono">Fri Sep 11 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 870</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:06:55_Thu Oct 08 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 633_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:55_Th…</td>
+            <td class="mono"><strong>#4065</strong></td>
+            <td class="mono">17/11/2026 12:06:55</td>
+            <td class="mono">Thu Oct 08 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 633</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="a" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:06:53_Sun Sep 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 151_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:53_Su…</td>
+            <td class="mono"><strong>#4064</strong></td>
+            <td class="mono">17/11/2026 12:06:53</td>
+            <td class="mono">Sun Sep 20 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 151</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:06:51_Wed Oct 21 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 695_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:51_We…</td>
+            <td class="mono"><strong>#4063</strong></td>
+            <td class="mono">17/11/2026 12:06:51</td>
+            <td class="mono">Wed Oct 21 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 695</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:49_Sun Nov 15 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 671_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:49_Su…</td>
+            <td class="mono"><strong>#4062</strong></td>
+            <td class="mono">17/11/2026 12:06:49</td>
+            <td class="mono">Sun Nov 15 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 671</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:47_Sun Nov 15 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 435_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:47_Su…</td>
+            <td class="mono"><strong>#4061</strong></td>
+            <td class="mono">17/11/2026 12:06:47</td>
+            <td class="mono">Sun Nov 15 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 435</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:45_Sun Sep 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 801_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:45_Su…</td>
+            <td class="mono"><strong>#4060</strong></td>
+            <td class="mono">17/11/2026 12:06:45</td>
+            <td class="mono">Sun Sep 20 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 801</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:06:43_Thu Oct 01 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 110_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:43_Th…</td>
+            <td class="mono"><strong>#4059</strong></td>
+            <td class="mono">17/11/2026 12:06:43</td>
+            <td class="mono">Thu Oct 01 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 110</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:42_Thu Oct 29 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 015_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:42_Th…</td>
+            <td class="mono"><strong>#4058</strong></td>
+            <td class="mono">17/11/2026 12:06:42</td>
+            <td class="mono">Thu Oct 29 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 015</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:40_Sun Nov 01 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 462_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:40_Su…</td>
+            <td class="mono"><strong>#4057</strong></td>
+            <td class="mono">17/11/2026 12:06:40</td>
+            <td class="mono">Sun Nov 01 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 462</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="router" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:38_Sat Sep 12 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 746_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:38_Sa…</td>
+            <td class="mono"><strong>#4056</strong></td>
+            <td class="mono">17/11/2026 12:06:38</td>
+            <td class="mono">Sat Sep 12 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 746</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: pierde la conexión.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="impressora" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:36_Tue Sep 01 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 968_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:36_Tu…</td>
+            <td class="mono"><strong>#4055</strong></td>
+            <td class="mono">17/11/2026 12:06:36</td>
+            <td class="mono">Tue Sep 01 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 968</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="projector" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:06:34_Thu Sep 10 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 626_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:34_Th…</td>
+            <td class="mono"><strong>#4054</strong></td>
+            <td class="mono">17/11/2026 12:06:34</td>
+            <td class="mono">Thu Sep 10 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 626</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:32_Thu Oct 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 483_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:32_Th…</td>
+            <td class="mono"><strong>#4053</strong></td>
+            <td class="mono">17/11/2026 12:06:32</td>
+            <td class="mono">Thu Oct 15 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 483</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="pc" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:30_Sun Nov 08 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 482_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:30_Su…</td>
+            <td class="mono"><strong>#4052</strong></td>
+            <td class="mono">17/11/2026 12:06:30</td>
+            <td class="mono">Sun Nov 08 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 482</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: se queda bloqueado.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:28_Mon Sep 14 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 184_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:28_Mo…</td>
+            <td class="mono"><strong>#4051</strong></td>
+            <td class="mono">17/11/2026 12:06:28</td>
+            <td class="mono">Mon Sep 14 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 184</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:06:26_Thu Sep 24 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 221_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:26_Th…</td>
+            <td class="mono"><strong>#4050</strong></td>
+            <td class="mono">17/11/2026 12:06:26</td>
+            <td class="mono">Thu Sep 24 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 221</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: pierde la conexión.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:25_Sat Oct 17 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 779_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:25_Sa…</td>
+            <td class="mono"><strong>#4049</strong></td>
+            <td class="mono">17/11/2026 12:06:25</td>
+            <td class="mono">Sat Oct 17 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 779</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:06:23_Sun Nov 15 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 961_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:23_Su…</td>
+            <td class="mono"><strong>#4048</strong></td>
+            <td class="mono">17/11/2026 12:06:23</td>
+            <td class="mono">Sun Nov 15 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 961</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: pierde la conexión.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:21_Wed Nov 04 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 273_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:21_We…</td>
+            <td class="mono"><strong>#4047</strong></td>
+            <td class="mono">17/11/2026 12:06:21</td>
+            <td class="mono">Wed Nov 04 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 273</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:19_Sat Nov 14 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 207_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:19_Sa…</td>
+            <td class="mono"><strong>#4046</strong></td>
+            <td class="mono">17/11/2026 12:06:19</td>
+            <td class="mono">Sat Nov 14 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 207</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:06:17_Tue Nov 17 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 772_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:17_Tu…</td>
+            <td class="mono"><strong>#4045</strong></td>
+            <td class="mono">17/11/2026 12:06:17</td>
+            <td class="mono">Tue Nov 17 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 772</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:15_Mon Oct 26 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 682_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:15_Mo…</td>
+            <td class="mono"><strong>#4044</strong></td>
+            <td class="mono">17/11/2026 12:06:15</td>
+            <td class="mono">Mon Oct 26 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 682</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:14_Mon Sep 28 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 995_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:14_Mo…</td>
+            <td class="mono"><strong>#4043</strong></td>
+            <td class="mono">17/11/2026 12:06:14</td>
+            <td class="mono">Mon Sep 28 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 995</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:06:12_Thu Nov 12 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 840_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:12_Th…</td>
+            <td class="mono"><strong>#4042</strong></td>
+            <td class="mono">17/11/2026 12:06:12</td>
+            <td class="mono">Thu Nov 12 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 840</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="router" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:06:10_Sat Sep 26 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 110_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:10_Sa…</td>
+            <td class="mono"><strong>#4041</strong></td>
+            <td class="mono">17/11/2026 12:06:10</td>
+            <td class="mono">Sat Sep 26 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 110</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: presenta cortes de conexión.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:08_Thu Nov 12 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 858_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:08_Th…</td>
+            <td class="mono"><strong>#4040</strong></td>
+            <td class="mono">17/11/2026 12:06:08</td>
+            <td class="mono">Thu Nov 12 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 858</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:06_Sat Sep 05 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 527_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:06_Sa…</td>
+            <td class="mono"><strong>#4039</strong></td>
+            <td class="mono">17/11/2026 12:06:06</td>
+            <td class="mono">Sat Sep 05 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 527</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="impressora" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:06:04_Fri Oct 02 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 582_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:04_Fr…</td>
+            <td class="mono"><strong>#4038</strong></td>
+            <td class="mono">17/11/2026 12:06:04</td>
+            <td class="mono">Fri Oct 02 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 582</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="router" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:02_Wed Nov 04 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 969_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:02_We…</td>
+            <td class="mono"><strong>#4037</strong></td>
+            <td class="mono">17/11/2026 12:06:02</td>
+            <td class="mono">Wed Nov 04 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 969</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:06:00_Mon Sep 21 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 970_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:06:00_Mo…</td>
+            <td class="mono"><strong>#4036</strong></td>
+            <td class="mono">17/11/2026 12:06:00</td>
+            <td class="mono">Mon Sep 21 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 970</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:58_Sun Sep 13 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 626_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:58_Su…</td>
+            <td class="mono"><strong>#4035</strong></td>
+            <td class="mono">17/11/2026 12:05:58</td>
+            <td class="mono">Sun Sep 13 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 626</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:56_Sat Oct 17 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 394_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:56_Sa…</td>
+            <td class="mono"><strong>#4034</strong></td>
+            <td class="mono">17/11/2026 12:05:56</td>
+            <td class="mono">Sat Oct 17 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 394</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: pierde la conexión.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:05:54_Tue Sep 22 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 114_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:54_Tu…</td>
+            <td class="mono"><strong>#4033</strong></td>
+            <td class="mono">17/11/2026 12:05:54</td>
+            <td class="mono">Tue Sep 22 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 114</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="pc" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:52_Sat Oct 10 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 226_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:52_Sa…</td>
+            <td class="mono"><strong>#4032</strong></td>
+            <td class="mono">17/11/2026 12:05:52</td>
+            <td class="mono">Sat Oct 10 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 226</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:50_Tue Oct 13 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 929_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:50_Tu…</td>
+            <td class="mono"><strong>#4031</strong></td>
+            <td class="mono">17/11/2026 12:05:50</td>
+            <td class="mono">Tue Oct 13 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 929</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="projector" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:48_Thu Oct 08 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 303_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:48_Th…</td>
+            <td class="mono"><strong>#4030</strong></td>
+            <td class="mono">17/11/2026 12:05:48</td>
+            <td class="mono">Thu Oct 08 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 303</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:46_Wed Oct 21 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 180_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:46_We…</td>
+            <td class="mono"><strong>#4029</strong></td>
+            <td class="mono">17/11/2026 12:05:46</td>
+            <td class="mono">Wed Oct 21 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 180</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:05:45_Sun Oct 18 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 794_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:45_Su…</td>
+            <td class="mono"><strong>#4028</strong></td>
+            <td class="mono">17/11/2026 12:05:45</td>
+            <td class="mono">Sun Oct 18 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 794</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:43_Fri Sep 25 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 051_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:43_Fr…</td>
+            <td class="mono"><strong>#4027</strong></td>
+            <td class="mono">17/11/2026 12:05:43</td>
+            <td class="mono">Fri Sep 25 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 051</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:43_Fri Sep 11 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 759_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:43_Fr…</td>
+            <td class="mono"><strong>#4026</strong></td>
+            <td class="mono">17/11/2026 12:05:43</td>
+            <td class="mono">Fri Sep 11 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 759</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:05:41_Sat Nov 14 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 520_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:41_Sa…</td>
+            <td class="mono"><strong>#4025</strong></td>
+            <td class="mono">17/11/2026 12:05:41</td>
+            <td class="mono">Sat Nov 14 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 520</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:05:39_Fri Oct 16 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 636_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:39_Fr…</td>
+            <td class="mono"><strong>#4024</strong></td>
+            <td class="mono">17/11/2026 12:05:39</td>
+            <td class="mono">Fri Oct 16 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 636</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:39_Fri Oct 02 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 788_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:39_Fr…</td>
+            <td class="mono"><strong>#4023</strong></td>
+            <td class="mono">17/11/2026 12:05:39</td>
+            <td class="mono">Fri Oct 02 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 788</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="a" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:37_Sat Sep 05 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 380_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:37_Sa…</td>
+            <td class="mono"><strong>#4022</strong></td>
+            <td class="mono">17/11/2026 12:05:37</td>
+            <td class="mono">Sat Sep 05 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 380</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:36_Wed Nov 04 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 071_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:36_We…</td>
+            <td class="mono"><strong>#4021</strong></td>
+            <td class="mono">17/11/2026 12:05:36</td>
+            <td class="mono">Wed Nov 04 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 071</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="pc" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:35_Thu Oct 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 093_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:35_Th…</td>
+            <td class="mono"><strong>#4020</strong></td>
+            <td class="mono">17/11/2026 12:05:35</td>
+            <td class="mono">Thu Oct 15 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 093</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no arranca.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="b" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:34_Sat Oct 03 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 093_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:34_Sa…</td>
+            <td class="mono"><strong>#4019</strong></td>
+            <td class="mono">17/11/2026 12:05:34</td>
+            <td class="mono">Sat Oct 03 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 093</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="impressora" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:32_Thu Sep 24 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 397_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:32_Th…</td>
+            <td class="mono"><strong>#4018</strong></td>
+            <td class="mono">17/11/2026 12:05:32</td>
+            <td class="mono">Thu Sep 24 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 397</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:32_Thu Sep 24 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 738_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:32_Th…</td>
+            <td class="mono"><strong>#4017</strong></td>
+            <td class="mono">17/11/2026 12:05:32</td>
+            <td class="mono">Thu Sep 24 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 738</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="pc" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:30_Mon Nov 16 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 950_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:30_Mo…</td>
+            <td class="mono"><strong>#4016</strong></td>
+            <td class="mono">17/11/2026 12:05:30</td>
+            <td class="mono">Mon Nov 16 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 950</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:05:28_Fri Oct 16 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 884_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:28_Fr…</td>
+            <td class="mono"><strong>#4015</strong></td>
+            <td class="mono">17/11/2026 12:05:28</td>
+            <td class="mono">Fri Oct 16 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 884</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="projector" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:27_Fri Oct 02 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 139_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:27_Fr…</td>
+            <td class="mono"><strong>#4014</strong></td>
+            <td class="mono">17/11/2026 12:05:27</td>
+            <td class="mono">Fri Oct 02 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 139</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:26_Sun Nov 08 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 421_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:26_Su…</td>
+            <td class="mono"><strong>#4013</strong></td>
+            <td class="mono">17/11/2026 12:05:26</td>
+            <td class="mono">Sun Nov 08 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 421</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:25_Thu Oct 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 444_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:25_Th…</td>
+            <td class="mono"><strong>#4012</strong></td>
+            <td class="mono">17/11/2026 12:05:25</td>
+            <td class="mono">Thu Oct 15 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 444</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:24_Mon Oct 26 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 383_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:24_Mo…</td>
+            <td class="mono"><strong>#4011</strong></td>
+            <td class="mono">17/11/2026 12:05:24</td>
+            <td class="mono">Mon Oct 26 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 383</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: presenta cortes de conexión.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="pc" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:23_Wed Oct 07 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 710_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:23_We…</td>
+            <td class="mono"><strong>#4010</strong></td>
+            <td class="mono">17/11/2026 12:05:23</td>
+            <td class="mono">Wed Oct 07 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 710</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no arranca.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="b" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:21_Thu Oct 22 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 312_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:21_Th…</td>
+            <td class="mono"><strong>#4009</strong></td>
+            <td class="mono">17/11/2026 12:05:21</td>
+            <td class="mono">Thu Oct 22 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 312</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:20_Mon Nov 09 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 589_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:20_Mo…</td>
+            <td class="mono"><strong>#4008</strong></td>
+            <td class="mono">17/11/2026 12:05:20</td>
+            <td class="mono">Mon Nov 09 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 589</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:19_Thu Oct 08 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 248_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:19_Th…</td>
+            <td class="mono"><strong>#4007</strong></td>
+            <td class="mono">17/11/2026 12:05:19</td>
+            <td class="mono">Thu Oct 08 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 248</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:17_Sat Oct 31 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 442_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:17_Sa…</td>
+            <td class="mono"><strong>#4006</strong></td>
+            <td class="mono">17/11/2026 12:05:17</td>
+            <td class="mono">Sat Oct 31 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 442</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="router" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:05:16_Tue Sep 29 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 476_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:16_Tu…</td>
+            <td class="mono"><strong>#4005</strong></td>
+            <td class="mono">17/11/2026 12:05:16</td>
+            <td class="mono">Tue Sep 29 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 476</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:16_Mon Sep 14 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 516_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:16_Mo…</td>
+            <td class="mono"><strong>#4004</strong></td>
+            <td class="mono">17/11/2026 12:05:16</td>
+            <td class="mono">Mon Sep 14 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 516</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="pc" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:14_Wed Sep 09 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 360_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:14_We…</td>
+            <td class="mono"><strong>#4003</strong></td>
+            <td class="mono">17/11/2026 12:05:14</td>
+            <td class="mono">Wed Sep 09 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 360</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="projector" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:13_Mon Sep 28 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 501_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:13_Mo…</td>
+            <td class="mono"><strong>#4002</strong></td>
+            <td class="mono">17/11/2026 12:05:13</td>
+            <td class="mono">Mon Sep 28 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 501</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="router" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:12_Thu Oct 22 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 353_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:12_Th…</td>
+            <td class="mono"><strong>#4001</strong></td>
+            <td class="mono">17/11/2026 12:05:12</td>
+            <td class="mono">Thu Oct 22 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 353</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:10_Mon Oct 05 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 138_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:10_Mo…</td>
+            <td class="mono"><strong>#4000</strong></td>
+            <td class="mono">17/11/2026 12:05:10</td>
+            <td class="mono">Mon Oct 05 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 138</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: presenta cortes de conexión.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:05:08_Fri Oct 30 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 547_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:08_Fr…</td>
+            <td class="mono"><strong>#3999</strong></td>
+            <td class="mono">17/11/2026 12:05:08</td>
+            <td class="mono">Fri Oct 30 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 547</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:05:08_Thu Sep 03 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 991_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:08_Th…</td>
+            <td class="mono"><strong>#3998</strong></td>
+            <td class="mono">17/11/2026 12:05:08</td>
+            <td class="mono">Thu Sep 03 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 991</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="b" data-equipo="impressora" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:06_Sun Oct 25 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 657_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:06_Su…</td>
+            <td class="mono"><strong>#3997</strong></td>
+            <td class="mono">17/11/2026 12:05:06</td>
+            <td class="mono">Sun Oct 25 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 657</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:05:04_Fri Sep 04 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 443_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:04_Fr…</td>
+            <td class="mono"><strong>#3996</strong></td>
+            <td class="mono">17/11/2026 12:05:04</td>
+            <td class="mono">Fri Sep 04 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 443</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:05:04_Mon Nov 02 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 495_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:04_Mo…</td>
+            <td class="mono"><strong>#3995</strong></td>
+            <td class="mono">17/11/2026 12:05:04</td>
+            <td class="mono">Mon Nov 02 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 495</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:05:00_Mon Sep 28 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 894_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:05:00_Mo…</td>
+            <td class="mono"><strong>#3994</strong></td>
+            <td class="mono">17/11/2026 12:05:00</td>
+            <td class="mono">Mon Sep 28 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 894</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:04:57_Mon Sep 28 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 733_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:57_Mo…</td>
+            <td class="mono"><strong>#3993</strong></td>
+            <td class="mono">17/11/2026 12:04:57</td>
+            <td class="mono">Mon Sep 28 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 733</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:04:53_Wed Sep 02 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 444_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:53_We…</td>
+            <td class="mono"><strong>#3992</strong></td>
+            <td class="mono">17/11/2026 12:04:53</td>
+            <td class="mono">Wed Sep 02 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 444</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="router" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:04:49_Sun Sep 27 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 305_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:49_Su…</td>
+            <td class="mono"><strong>#3991</strong></td>
+            <td class="mono">17/11/2026 12:04:49</td>
+            <td class="mono">Sun Sep 27 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 305</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="b" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:04:45_Tue Nov 03 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 299_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:45_Tu…</td>
+            <td class="mono"><strong>#3990</strong></td>
+            <td class="mono">17/11/2026 12:04:45</td>
+            <td class="mono">Tue Nov 03 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 299</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="b" data-equipo="pc" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:04:42_Sat Sep 26 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 201_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:42_Sa…</td>
+            <td class="mono"><strong>#3989</strong></td>
+            <td class="mono">17/11/2026 12:04:42</td>
+            <td class="mono">Sat Sep 26 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 201</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no detecta el teclado.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:04:38_Wed Sep 23 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 103_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:38_We…</td>
+            <td class="mono"><strong>#3988</strong></td>
+            <td class="mono">17/11/2026 12:04:38</td>
+            <td class="mono">Wed Sep 23 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 103</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: atasca el papel.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:04:34_Thu Oct 01 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 238_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:34_Th…</td>
+            <td class="mono"><strong>#3987</strong></td>
+            <td class="mono">17/11/2026 12:04:34</td>
+            <td class="mono">Thu Oct 01 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 238</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">No</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:04:31_Fri Sep 18 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 055_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:31_Fr…</td>
+            <td class="mono"><strong>#3986</strong></td>
+            <td class="mono">17/11/2026 12:04:31</td>
+            <td class="mono">Fri Sep 18 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 055</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="projector" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:04:27_Mon Sep 07 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 257_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:27_Mo…</td>
+            <td class="mono"><strong>#3985</strong></td>
+            <td class="mono">17/11/2026 12:04:27</td>
+            <td class="mono">Mon Sep 07 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 257</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:04:23_Wed Oct 07 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 543_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:23_We…</td>
+            <td class="mono"><strong>#3984</strong></td>
+            <td class="mono">17/11/2026 12:04:23</td>
+            <td class="mono">Wed Oct 07 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 543</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no arranca.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:04:20_Sat Sep 19 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 620_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:20_Sa…</td>
+            <td class="mono"><strong>#3983</strong></td>
+            <td class="mono">17/11/2026 12:04:20</td>
+            <td class="mono">Sat Sep 19 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 620</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="router" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:04:16_Sat Oct 31 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 985_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:16_Sa…</td>
+            <td class="mono"><strong>#3982</strong></td>
+            <td class="mono">17/11/2026 12:04:16</td>
+            <td class="mono">Sat Oct 31 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 985</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: presenta cortes de conexión.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="pc" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:04:12_Sun Sep 27 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 172_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:12_Su…</td>
+            <td class="mono"><strong>#3981</strong></td>
+            <td class="mono">17/11/2026 12:04:12</td>
+            <td class="mono">Sun Sep 27 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 172</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: se queda bloqueado.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:04:08_Tue Oct 27 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 846_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:08_Tu…</td>
+            <td class="mono"><strong>#3980</strong></td>
+            <td class="mono">17/11/2026 12:04:08</td>
+            <td class="mono">Tue Oct 27 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 846</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:04:04_Sun Oct 04 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 776_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:04:04_Su…</td>
+            <td class="mono"><strong>#3979</strong></td>
+            <td class="mono">17/11/2026 12:04:04</td>
+            <td class="mono">Sun Oct 04 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 776</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:03:59_Wed Nov 04 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 612_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:59_We…</td>
+            <td class="mono"><strong>#3978</strong></td>
+            <td class="mono">17/11/2026 12:03:59</td>
+            <td class="mono">Wed Nov 04 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 612</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="b" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:03:55_Fri Sep 11 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 941_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:55_Fr…</td>
+            <td class="mono"><strong>#3977</strong></td>
+            <td class="mono">17/11/2026 12:03:55</td>
+            <td class="mono">Fri Sep 11 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 941</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:03:51_Thu Oct 22 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 067_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:51_Th…</td>
+            <td class="mono"><strong>#3976</strong></td>
+            <td class="mono">17/11/2026 12:03:51</td>
+            <td class="mono">Thu Oct 22 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 067</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:03:47_Thu Oct 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 991_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:47_Th…</td>
+            <td class="mono"><strong>#3975</strong></td>
+            <td class="mono">17/11/2026 12:03:47</td>
+            <td class="mono">Thu Oct 15 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 991</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:03:43_Tue Nov 17 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 387_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:43_Tu…</td>
+            <td class="mono"><strong>#3974</strong></td>
+            <td class="mono">17/11/2026 12:03:43</td>
+            <td class="mono">Tue Nov 17 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 387</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:03:39_Mon Oct 19 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 499_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:39_Mo…</td>
+            <td class="mono"><strong>#3973</strong></td>
+            <td class="mono">17/11/2026 12:03:39</td>
+            <td class="mono">Mon Oct 19 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 499</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: atasca el papel.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:03:35_Sat Sep 12 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 048_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:35_Sa…</td>
+            <td class="mono"><strong>#3972</strong></td>
+            <td class="mono">17/11/2026 12:03:35</td>
+            <td class="mono">Sat Sep 12 2026 </td>
+            <td><strong>D</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 048</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: se queda bloqueado.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:03:31_Mon Oct 05 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 874_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:31_Mo…</td>
+            <td class="mono"><strong>#3971</strong></td>
+            <td class="mono">17/11/2026 12:03:31</td>
+            <td class="mono">Mon Oct 05 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 874</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:03:27_Tue Oct 06 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 841_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:27_Tu…</td>
+            <td class="mono"><strong>#3970</strong></td>
+            <td class="mono">17/11/2026 12:03:27</td>
+            <td class="mono">Tue Oct 06 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 841</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:03:23_Tue Sep 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 582_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:23_Tu…</td>
+            <td class="mono"><strong>#3969</strong></td>
+            <td class="mono">17/11/2026 12:03:23</td>
+            <td class="mono">Tue Sep 15 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 582</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: presenta cortes de conexión.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:03:19_Fri Oct 16 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 455_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:19_Fr…</td>
+            <td class="mono"><strong>#3968</strong></td>
+            <td class="mono">17/11/2026 12:03:19</td>
+            <td class="mono">Fri Oct 16 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 455</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="pc" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:03:15_Tue Oct 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 568_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:15_Tu…</td>
+            <td class="mono"><strong>#3967</strong></td>
+            <td class="mono">17/11/2026 12:03:15</td>
+            <td class="mono">Tue Oct 20 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 568</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no detecta el teclado.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="impressora" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:03:10_Fri Oct 16 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 656_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:10_Fr…</td>
+            <td class="mono"><strong>#3966</strong></td>
+            <td class="mono">17/11/2026 12:03:10</td>
+            <td class="mono">Fri Oct 16 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 656</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:03:06_Tue Sep 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 630_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:06_Tu…</td>
+            <td class="mono"><strong>#3965</strong></td>
+            <td class="mono">17/11/2026 12:03:06</td>
+            <td class="mono">Tue Sep 15 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 630</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:03:01_Mon Sep 28 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 123_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:03:01_Mo…</td>
+            <td class="mono"><strong>#3964</strong></td>
+            <td class="mono">17/11/2026 12:03:01</td>
+            <td class="mono">Mon Sep 28 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 123</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:02:58_Tue Oct 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 474_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:58_Tu…</td>
+            <td class="mono"><strong>#3963</strong></td>
+            <td class="mono">17/11/2026 12:02:58</td>
+            <td class="mono">Tue Oct 20 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 474</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="impressora" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:02:53_Mon Sep 14 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 920_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:53_Mo…</td>
+            <td class="mono"><strong>#3962</strong></td>
+            <td class="mono">17/11/2026 12:02:53</td>
+            <td class="mono">Mon Sep 14 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 920</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="projector" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:02:48_Wed Sep 30 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 978_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:48_We…</td>
+            <td class="mono"><strong>#3961</strong></td>
+            <td class="mono">17/11/2026 12:02:48</td>
+            <td class="mono">Wed Sep 30 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 978</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:02:44_Sun Sep 27 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 189_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:44_Su…</td>
+            <td class="mono"><strong>#3960</strong></td>
+            <td class="mono">17/11/2026 12:02:44</td>
+            <td class="mono">Sun Sep 27 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 189</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no detecta el teclado.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:02:40_Tue Nov 10 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 817_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:40_Tu…</td>
+            <td class="mono"><strong>#3959</strong></td>
+            <td class="mono">17/11/2026 12:02:40</td>
+            <td class="mono">Tue Nov 10 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 817</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:02:35_Tue Oct 06 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 262_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:35_Tu…</td>
+            <td class="mono"><strong>#3958</strong></td>
+            <td class="mono">17/11/2026 12:02:35</td>
+            <td class="mono">Tue Oct 06 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 262</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:02:31_Tue Sep 22 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 850_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:31_Tu…</td>
+            <td class="mono"><strong>#3957</strong></td>
+            <td class="mono">17/11/2026 12:02:31</td>
+            <td class="mono">Tue Sep 22 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 850</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:02:27_Thu Oct 29 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 378_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:27_Th…</td>
+            <td class="mono"><strong>#3956</strong></td>
+            <td class="mono">17/11/2026 12:02:27</td>
+            <td class="mono">Thu Oct 29 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 378</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="router" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:02:22_Sat Sep 19 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 972_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:22_Sa…</td>
+            <td class="mono"><strong>#3955</strong></td>
+            <td class="mono">17/11/2026 12:02:22</td>
+            <td class="mono">Sat Sep 19 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 972</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="a" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:02:18_Tue Sep 15 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 458_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:18_Tu…</td>
+            <td class="mono"><strong>#3954</strong></td>
+            <td class="mono">17/11/2026 12:02:18</td>
+            <td class="mono">Tue Sep 15 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 458</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:02:14_Wed Sep 09 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 427_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:14_We…</td>
+            <td class="mono"><strong>#3953</strong></td>
+            <td class="mono">17/11/2026 12:02:14</td>
+            <td class="mono">Wed Sep 09 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 427</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:02:10_Wed Sep 02 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 939_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:10_We…</td>
+            <td class="mono"><strong>#3952</strong></td>
+            <td class="mono">17/11/2026 12:02:10</td>
+            <td class="mono">Wed Sep 02 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 939</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="a" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:02:06_Sat Sep 12 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 950_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:06_Sa…</td>
+            <td class="mono"><strong>#3951</strong></td>
+            <td class="mono">17/11/2026 12:02:06</td>
+            <td class="mono">Sat Sep 12 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 950</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:02:02_Thu Sep 03 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 746_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:02:02_Th…</td>
+            <td class="mono"><strong>#3950</strong></td>
+            <td class="mono">17/11/2026 12:02:02</td>
+            <td class="mono">Thu Sep 03 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 746</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: imprime con líneas.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:01:58_Fri Sep 25 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 851_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:58_Fr…</td>
+            <td class="mono"><strong>#3949</strong></td>
+            <td class="mono">17/11/2026 12:01:58</td>
+            <td class="mono">Fri Sep 25 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 851</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:01:53_Mon Oct 05 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 306_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:53_Mo…</td>
+            <td class="mono"><strong>#3948</strong></td>
+            <td class="mono">17/11/2026 12:01:53</td>
+            <td class="mono">Mon Oct 05 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 306</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:01:49_Sun Nov 01 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 872_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:49_Su…</td>
+            <td class="mono"><strong>#3947</strong></td>
+            <td class="mono">17/11/2026 12:01:49</td>
+            <td class="mono">Sun Nov 01 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 872</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:01:45_Wed Sep 23 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 282_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:45_We…</td>
+            <td class="mono"><strong>#3946</strong></td>
+            <td class="mono">17/11/2026 12:01:45</td>
+            <td class="mono">Wed Sep 23 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 282</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: atasca el papel.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:01:42_Fri Oct 09 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 517_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:42_Fr…</td>
+            <td class="mono"><strong>#3945</strong></td>
+            <td class="mono">17/11/2026 12:01:42</td>
+            <td class="mono">Fri Oct 09 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 517</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:01:37_Wed Oct 07 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 160_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:37_We…</td>
+            <td class="mono"><strong>#3944</strong></td>
+            <td class="mono">17/11/2026 12:01:37</td>
+            <td class="mono">Wed Oct 07 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 160</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="a" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:01:33_Wed Nov 04 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 345_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:33_We…</td>
+            <td class="mono"><strong>#3943</strong></td>
+            <td class="mono">17/11/2026 12:01:33</td>
+            <td class="mono">Wed Nov 04 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 345</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="a" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:01:29_Sun Sep 13 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 951_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:29_Su…</td>
+            <td class="mono"><strong>#3942</strong></td>
+            <td class="mono">17/11/2026 12:01:29</td>
+            <td class="mono">Sun Sep 13 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 951</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:01:26_Tue Sep 08 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 093_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:26_Tu…</td>
+            <td class="mono"><strong>#3941</strong></td>
+            <td class="mono">17/11/2026 12:01:26</td>
+            <td class="mono">Tue Sep 08 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 093</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">No</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="impressora" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:01:22_Wed Sep 30 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 207_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:22_We…</td>
+            <td class="mono"><strong>#3940</strong></td>
+            <td class="mono">17/11/2026 12:01:22</td>
+            <td class="mono">Wed Sep 30 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 207</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: atasca el papel.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:01:18_Thu Sep 10 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 243_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:18_Th…</td>
+            <td class="mono"><strong>#3939</strong></td>
+            <td class="mono">17/11/2026 12:01:18</td>
+            <td class="mono">Thu Sep 10 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 243</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no arranca.</td>
+            <td class="mono">No</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="pc" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:01:13_Sat Oct 24 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 867_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:13_Sa…</td>
+            <td class="mono"><strong>#3938</strong></td>
+            <td class="mono">17/11/2026 12:01:13</td>
+            <td class="mono">Sat Oct 24 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 867</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:01:09_Mon Nov 16 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 832_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:09_Mo…</td>
+            <td class="mono"><strong>#3937</strong></td>
+            <td class="mono">17/11/2026 12:01:09</td>
+            <td class="mono">Mon Nov 16 2026 </td>
+            <td><strong>B</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 832</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: no arranca.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:01:03_Wed Sep 02 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 075_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:01:03_We…</td>
+            <td class="mono"><strong>#3936</strong></td>
+            <td class="mono">17/11/2026 12:01:03</td>
+            <td class="mono">Wed Sep 02 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 075</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: imagen desenfocada.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="b" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:00:57_Sun Sep 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 617_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:57_Su…</td>
+            <td class="mono"><strong>#3935</strong></td>
+            <td class="mono">17/11/2026 12:00:57</td>
+            <td class="mono">Sun Sep 20 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 617</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: no distribuye señal Wi-Fi.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="c" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:00:52_Sun Sep 06 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 597_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:52_Su…</td>
+            <td class="mono"><strong>#3934</strong></td>
+            <td class="mono">17/11/2026 12:00:52</td>
+            <td class="mono">Sun Sep 06 2026 </td>
+            <td><strong>C</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 597</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">No</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:00:48_Tue Oct 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 302_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:48_Tu…</td>
+            <td class="mono"><strong>#3933</strong></td>
+            <td class="mono">17/11/2026 12:00:48</td>
+            <td class="mono">Tue Oct 20 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 302</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">No</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="b" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:00:43_Fri Nov 06 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 151_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:43_Fr…</td>
+            <td class="mono"><strong>#3932</strong></td>
+            <td class="mono">17/11/2026 12:00:43</td>
+            <td class="mono">Fri Nov 06 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 151</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:00:39_Wed Oct 28 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 498_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:39_We…</td>
+            <td class="mono"><strong>#3931</strong></td>
+            <td class="mono">17/11/2026 12:00:39</td>
+            <td class="mono">Wed Oct 28 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 498</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="router" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:00:35_Tue Oct 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 894_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:35_Tu…</td>
+            <td class="mono"><strong>#3930</strong></td>
+            <td class="mono">17/11/2026 12:00:35</td>
+            <td class="mono">Tue Oct 20 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 894</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: pierde la conexión.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="c" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 12:00:30_Thu Sep 17 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 990_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:30_Th…</td>
+            <td class="mono"><strong>#3929</strong></td>
+            <td class="mono">17/11/2026 12:00:30</td>
+            <td class="mono">Thu Sep 17 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 990</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: atasca el papel.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 12:00:26_Tue Nov 10 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 680_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:26_Tu…</td>
+            <td class="mono"><strong>#3928</strong></td>
+            <td class="mono">17/11/2026 12:00:26</td>
+            <td class="mono">Tue Nov 10 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 680</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:00:22_Sat Sep 19 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 076_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:22_Sa…</td>
+            <td class="mono"><strong>#3927</strong></td>
+            <td class="mono">17/11/2026 12:00:22</td>
+            <td class="mono">Sat Sep 19 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 076</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="impressora" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:00:17_Wed Sep 09 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 057_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:17_We…</td>
+            <td class="mono"><strong>#3926</strong></td>
+            <td class="mono">17/11/2026 12:00:17</td>
+            <td class="mono">Wed Sep 09 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 057</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: atasca el papel.</td>
+            <td class="mono">No</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:00:12_Tue Sep 22 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 601_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:12_Tu…</td>
+            <td class="mono"><strong>#3925</strong></td>
+            <td class="mono">17/11/2026 12:00:12</td>
+            <td class="mono">Tue Sep 22 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 601</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: se apaga inesperadamente.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 12:00:08_Wed Sep 16 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 611_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:08_We…</td>
+            <td class="mono"><strong>#3924</strong></td>
+            <td class="mono">17/11/2026 12:00:08</td>
+            <td class="mono">Wed Sep 16 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 611</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="projector" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 12:00:02_Thu Nov 12 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 124_[DADES SINTÈTIQUES DE PRO">17/11/2026 12:00:02_Th…</td>
+            <td class="mono"><strong>#3923</strong></td>
+            <td class="mono">17/11/2026 12:00:02</td>
+            <td class="mono">Thu Nov 12 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 124</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no da imagen.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="impressora" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 11:59:58_Tue Nov 03 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 747_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:58_Tu…</td>
+            <td class="mono"><strong>#3922</strong></td>
+            <td class="mono">17/11/2026 11:59:58</td>
+            <td class="mono">Tue Nov 03 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 747</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="projector" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 11:59:54_Fri Sep 04 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 919_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:54_Fr…</td>
+            <td class="mono"><strong>#3921</strong></td>
+            <td class="mono">17/11/2026 11:59:54</td>
+            <td class="mono">Fri Sep 04 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 919</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="switch" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 11:59:49_Sun Nov 15 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 614_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:49_Su…</td>
+            <td class="mono"><strong>#3920</strong></td>
+            <td class="mono">17/11/2026 11:59:49</td>
+            <td class="mono">Sun Nov 15 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 614</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 11:59:45_Tue Nov 03 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 718_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:45_Tu…</td>
+            <td class="mono"><strong>#3919</strong></td>
+            <td class="mono">17/11/2026 11:59:45</td>
+            <td class="mono">Tue Nov 03 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 718</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="a" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 11:59:41_Sat Oct 17 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 939_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:41_Sa…</td>
+            <td class="mono"><strong>#3918</strong></td>
+            <td class="mono">17/11/2026 11:59:41</td>
+            <td class="mono">Sat Oct 17 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 939</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="b" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 11:59:36_Sat Sep 12 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 909_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:36_Sa…</td>
+            <td class="mono"><strong>#3917</strong></td>
+            <td class="mono">17/11/2026 11:59:36</td>
+            <td class="mono">Sat Sep 12 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 909</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="baixa" data-grupo="d" data-equipo="projector" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 11:59:30_Fri Oct 30 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 035_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:30_Fr…</td>
+            <td class="mono"><strong>#3916</strong></td>
+            <td class="mono">17/11/2026 11:59:30</td>
+            <td class="mono">Fri Oct 30 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Projector</td>
+            <td class="mono"><span class="tag">WLD 035</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Projector: no conecta por HDMI.</td>
+            <td class="mono">No</td>
+            <td><span class="badge baix">Baixa</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="c" data-equipo="switch" data-primera="es recurrent">
+            <td class="mono id-col" title="17/11/2026 11:59:26_Sat Oct 10 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 563_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:26_Sa…</td>
+            <td class="mono"><strong>#3915</strong></td>
+            <td class="mono">17/11/2026 11:59:26</td>
+            <td class="mono">Sat Oct 10 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 563</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: no detecta un dispositivo.</td>
+            <td class="mono">Es recurrent</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="a" data-equipo="pc" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 11:59:19_Fri Nov 06 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 205_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:19_Fr…</td>
+            <td class="mono"><strong>#3914</strong></td>
+            <td class="mono">17/11/2026 11:59:19</td>
+            <td class="mono">Fri Nov 06 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 205</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: va muy lento.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="a" data-equipo="router" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 11:59:14_Fri Sep 04 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 522_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:14_Fr…</td>
+            <td class="mono"><strong>#3913</strong></td>
+            <td class="mono">17/11/2026 11:59:14</td>
+            <td class="mono">Fri Sep 04 2026 </td>
+            <td><strong>A</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 522</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: pierde la conexión.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 11:59:09_Tue Nov 10 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 196_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:09_Tu…</td>
+            <td class="mono"><strong>#3912</strong></td>
+            <td class="mono">17/11/2026 11:59:09</td>
+            <td class="mono">Tue Nov 10 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 196</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no aparece en la red.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="c" data-equipo="router" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 11:59:04_Wed Sep 16 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 435_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:59:04_We…</td>
+            <td class="mono"><strong>#3911</strong></td>
+            <td class="mono">17/11/2026 11:59:04</td>
+            <td class="mono">Wed Sep 16 2026 </td>
+            <td><strong>C</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 435</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">No</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="b" data-equipo="switch" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 11:58:58_Tue Oct 20 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 442_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:58:58_Tu…</td>
+            <td class="mono"><strong>#3910</strong></td>
+            <td class="mono">17/11/2026 11:58:58</td>
+            <td class="mono">Tue Oct 20 2026 </td>
+            <td><strong>B</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 442</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: puerto sin enlace.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="a" data-equipo="pc" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 11:58:51_Tue Nov 03 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 151_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:58:51_Tu…</td>
+            <td class="mono"><strong>#3909</strong></td>
+            <td class="mono">17/11/2026 11:58:51</td>
+            <td class="mono">Tue Nov 03 2026 </td>
+            <td><strong>A</strong></td>
+            <td>PC</td>
+            <td class="mono"><span class="tag">WLD 151</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] PC: muestra un error al iniciar.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+        <tr data-prioridad="mig" data-grupo="d" data-equipo="impressora" data-primera="si">
+            <td class="mono id-col" title="17/11/2026 11:58:44_Sun Oct 18 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 380_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:58:44_Su…</td>
+            <td class="mono"><strong>#3908</strong></td>
+            <td class="mono">17/11/2026 11:58:44</td>
+            <td class="mono">Sun Oct 18 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Impressora</td>
+            <td class="mono"><span class="tag">WLD 380</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Impressora: no imprime.</td>
+            <td class="mono">Si</td>
+            <td><span class="badge mig">Mig</span></td>
+        </tr>
+        
+        <tr data-prioridad="crítica" data-grupo="d" data-equipo="router" data-primera="no ho se">
+            <td class="mono id-col" title="17/11/2026 11:58:35_Sun Oct 18 2026 12:00:00 GMT+0200 (hora de verano de Europa central)_WLD 056_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:58:35_Su…</td>
+            <td class="mono"><strong>#3907</strong></td>
+            <td class="mono">17/11/2026 11:58:35</td>
+            <td class="mono">Sun Oct 18 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Router</td>
+            <td class="mono"><span class="tag">WLD 056</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Router: se reinicia solo.</td>
+            <td class="mono">No ho se</td>
+            <td><span class="badge crit">Crítica</span></td>
+        </tr>
+        
+        <tr data-prioridad="alta" data-grupo="d" data-equipo="switch" data-primera="no">
+            <td class="mono id-col" title="17/11/2026 11:58:26_Sun Oct 25 2026 12:00:00 GMT+0100 (hora estándar de Europa central)_WLD 921_[DADES SINTÈTIQUES DE PRO">17/11/2026 11:58:26_Su…</td>
+            <td class="mono"><strong>#3906</strong></td>
+            <td class="mono">17/11/2026 11:58:26</td>
+            <td class="mono">Sun Oct 25 2026 </td>
+            <td><strong>D</strong></td>
+            <td>Switch</td>
+            <td class="mono"><span class="tag">WLD 921</span></td>
+            <td>[DADES SINTÈTIQUES DE PROVA] Switch: pierde conectividad.</td>
+            <td class="mono">No</td>
+            <td><span class="badge alt">Alta</span></td>
+        </tr>
+        
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <footer class="vintage-banner banner-parchment" style="padding: 1.2rem;">
+            <div class="banner-content">
+                <div class="banner-sub" style="letter-spacing: 0.2em;">ARCHIVO TÉCNICO DE INCIDENCIAS · 10 CAMPOS COMPLETOS</div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let desplegado = true;
+
+        function toggleDesplegables() {
+            desplegado = !desplegado;
+            document.querySelectorAll("details.banner-accordion").forEach(el => {
+                el.open = desplegado;
+            });
+        }
+
+        function cambiarVista(vista, boton) {
+            document.querySelectorAll(".btn-banner").forEach(b => b.classList.remove("active"));
+            if (boton) boton.classList.add("active");
+
+            const secCam = document.getElementById("seccion-campos");
+            const secEst = document.getElementById("seccion-estadisticas");
+            const secReg = document.getElementById("seccion-registro");
+
+            secCam.classList.remove("hidden-view");
+            secEst.classList.remove("hidden-view");
+            secReg.classList.remove("hidden-view");
+
+            if (vista === "campos") {
+                secEst.classList.add("hidden-view");
+                secReg.classList.add("hidden-view");
+            } else if (vista === "estadisticas") {
+                secCam.classList.add("hidden-view");
+                secReg.classList.add("hidden-view");
+            } else if (vista === "registro") {
+                secCam.classList.add("hidden-view");
+                secEst.classList.add("hidden-view");
+            }
+        }
+
+        function aplicarFiltros() {
+            const texto = document.getElementById("buscadorTexto").value.toLowerCase();
+            const prio = document.getElementById("filtroPrioridad").value;
+            const grupo = document.getElementById("filtroGrupo").value;
+            const equipo = document.getElementById("filtroEquipo").value;
+            const primera = document.getElementById("filtroPrimera").value;
+
+            const filas = document.querySelectorAll("#tablaIncidencias tbody tr");
+            let visibles = 0;
+
+            filas.forEach(fila => {
+                const coincideTexto = fila.textContent.toLowerCase().includes(texto);
+                const coincidePrio = !prio || fila.dataset.prioridad === prio;
+                const coincideGrupo = !grupo || fila.dataset.grupo === grupo;
+                const coincideEquipo = !equipo || fila.dataset.equipo === equipo;
+                const coincidePrimera = !primera || fila.dataset.primera === primera;
+
+                if (coincideTexto && coincidePrio && coincideGrupo && coincideEquipo && coincidePrimera) {
+                    fila.style.display = "";
+                    visibles++;
+                } else {
+                    fila.style.display = "none";
+                }
+            });
+
+            document.getElementById("contadorResultados").textContent =
+                `Mostrando ${visibles} de ${filas.length} registros archivados`;
+        }
+
+        function limpiarFiltros() {
+            document.getElementById("buscadorTexto").value = "";
+            document.getElementById("filtroPrioridad").value = "";
+            document.getElementById("filtroGrupo").value = "";
+            document.getElementById("filtroEquipo").value = "";
+            document.getElementById("filtroPrimera").value = "";
+            aplicarFiltros();
+        }
+    </script>
+</body>
+</html>
